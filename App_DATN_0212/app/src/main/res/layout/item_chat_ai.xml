@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="6dp"
+    android:paddingTop="3dp"
+    android:paddingEnd="@dimen/chat_bubble_side_clearance"
+    android:paddingBottom="3dp">
+
+    <!-- Avatar AI tròn xanh nhạt -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_ai_avatar"
+        android:layout_width="@dimen/chat_avatar_size"
+        android:layout_height="@dimen/chat_avatar_size"
+        android:layout_marginTop="2dp"
+        app:cardBackgroundColor="@color/accent_green_light"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:strokeColor="@color/agri_primary_green"
+        app:strokeWidth="1.5dp">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:contentDescription="AI"
+            android:src="@android:drawable/ic_menu_view"
+            app:tint="@color/agri_primary_green" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/tv_ai_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:letterSpacing="0.03"
+        android:text="AgriAI"
+        android:textColor="@color/agri_primary_green"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@id/card_ai_avatar"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Bong bóng AI tự co giãn theo chiều rộng màn hình và giới hạn maxWidth ở tablet -->
+    <TextView
+        android:id="@+id/tv_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/bg_bubble_ai"
+        android:lineSpacingMultiplier="1.38"
+        android:paddingStart="14dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="10dp"
+        android:text="AI response"
+        android:textColor="@color/text_primary"
+        android:textIsSelectable="true"
+        android:textSize="15sp"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@id/card_ai_avatar"
+        app:layout_constraintTop_toBottomOf="@id/tv_ai_name"
+        app:layout_constraintWidth_max="@dimen/chat_bubble_max_width" />
+
+    <!-- Thanh tác vụ nhanh: Nghe / Sao chép -->
+    <LinearLayout
+        android:id="@+id/layout_actions_ai"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@id/card_ai_avatar"
+        app:layout_constraintTop_toBottomOf="@id/tv_message">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_speak_ai"
+            style="@style/Widget.Material3.Button.TextButton.Icon"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="0dp"
+            android:text="Nghe"
+            android:textColor="@color/agri_primary_green"
+            android:textSize="12sp"
+            app:icon="@drawable/ic_volume_up"
+            app:iconPadding="4dp"
+            app:iconSize="15dp"
+            app:iconTint="@color/agri_primary_green" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_copy_ai"
+            style="@style/Widget.Material3.Button.TextButton.Icon"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginStart="4dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="0dp"
+            android:text="Sao chép"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            app:icon="@drawable/ic_content_copy"
+            app:iconPadding="4dp"
+            app:iconSize="15dp"
+            app:iconTint="@color/text_secondary" />
+
+        <TextView
+            android:id="@+id/tv_time_ai"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text=""
+            android:textColor="#AAAAAA"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

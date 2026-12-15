@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  postgres_db:
+    image: pgvector/pgvector:pg16
+    container_name: iot-agri-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret123
+      POSTGRES_DB: iot_agri
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: always
+
+  backend_api:
+    build: .
+    container_name: iot-agri-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=postgres_db
+      - DB_PORT=5432
+      - DB_NAME=iot_agri
+      - DB_USER=admin
+      - DB_PASSWORD=secret123
+      - OPENAI_API_KEY=your_openai_api_key_here
+    depends_on:
+      - postgres_db
+    restart: always
+
+volumes:
+  pgdata:

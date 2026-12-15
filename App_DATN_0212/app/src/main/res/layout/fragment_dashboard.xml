@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/modern_background"
+    android:animateLayoutChanges="true">
+
+    <!-- =============================================
+         SCROLLABLE CONTENT (giới hạn maxWidth 840dp cho tablet)
+         ============================================= -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingBottom="24dp"
+        android:scrollbars="none"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="840dp"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ─────────────── HERO HEADER BANNER ─────────────── -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/screen_margin_h"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="@dimen/screen_margin_h"
+                app:cardBackgroundColor="@color/agri_primary_green"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/hero_card_padding">
+
+                    <!-- Vòng tròn trang trí nền -->
+                    <View
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:alpha="0.12"
+                        android:background="@drawable/bg_circle_deco"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <View
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_marginEnd="16dp"
+                        android:alpha="0.09"
+                        android:background="@drawable/bg_circle_deco"
+                        app:layout_constraintBottom_toTopOf="@+id/tv_subtitle_header"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <!-- Icon trạng thái kết nối -->
+                    <ImageView
+                        android:id="@+id/iv_header_icon"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:alpha="0.9"
+                        android:src="@drawable/ic_temp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@android:color/white" />
+
+                    <TextView
+                        android:id="@+id/tv_title_header"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="8dp"
+                        android:ellipsize="end"
+                        android:letterSpacing="0.01"
+                        android:maxLines="1"
+                        android:text="AgriGuard Monitor"
+                        android:textColor="@android:color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toStartOf="@id/btn_logout"
+                        app:layout_constraintStart_toEndOf="@id/iv_header_icon"
+                        app:layout_constraintTop_toTopOf="@id/iv_header_icon" />
+
+                    <!-- Nút Đăng xuất -->
+                    <ImageView
+                        android:id="@+id/btn_logout"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Đăng xuất"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_logout"
+                        app:layout_constraintBottom_toBottomOf="@id/iv_header_icon"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/iv_header_icon"
+                        app:tint="@android:color/white" />
+
+                    <TextView
+                        android:id="@+id/tv_subtitle_header"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:ellipsize="end"
+                        android:focusable="true"
+                        android:maxLines="2"
+                        android:paddingVertical="2dp"
+                        android:text="Chạm để chọn thiết bị ▾"
+                        android:textColor="#E6FFFFFF"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toStartOf="@id/btn_logout"
+                        app:layout_constraintStart_toEndOf="@id/iv_header_icon"
+                        app:layout_constraintTop_toBottomOf="@id/tv_title_header" />
+
+                    <!-- Divider mỏng -->
+                    <View
+                        android:id="@+id/divider_header"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:background="#30FFFFFF"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tv_subtitle_header" />
+
+                    <!-- Timestamp / Last Update: không đè lên chip_status trên màn hình nhỏ -->
+                    <TextView
+                        android:id="@+id/tv_last_update"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:drawablePadding="6dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:text="Cập nhật lần cuối: --:--"
+                        android:textColor="#C8FFFFFF"
+                        android:textSize="12sp"
+                        app:layout_constraintBottom_toBottomOf="@id/chip_status"
+                        app:layout_constraintEnd_toStartOf="@id/chip_status"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/divider_header" />
+
+                    <!-- Chỉ số trạng thái kết nối -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="● Trực tuyến"
+                        android:textColor="@color/agri_primary_green"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        app:chipBackgroundColor="@color/accent_green_light"
+                        app:chipStrokeWidth="0dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/divider_header" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ─────────────── SECTION TITLE ─────────────── -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/screen_margin_h"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="4dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.005"
+                android:text="Thông số trực tiếp"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/screen_margin_h"
+                android:layout_marginBottom="10dp"
+                android:text="8 chỉ số giám sát hoạt động"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <!-- ─────────────── SENSOR GRID ─────────────── -->
+            <!-- Hàng 1: Độ ẩm + pH -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/sensor_row_padding_h"
+                android:paddingEnd="@dimen/sensor_row_padding_h">
+
+                <include
+                    android:id="@+id/card_humidity"
+                    layout="@layout/item_sensor_card"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/sensor_card_margin"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/card_ph"
+                    layout="@layout/item_sensor_card"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/sensor_card_margin"
+                    android:layout_weight="1" />
+
+            </LinearLayout>
+
+            <!-- Hàng 2: Mực nước + Nhiệt độ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/sensor_row_padding_h"
+                android:paddingEnd="@dimen/sensor_row_padding_h">
+
+                <include
+                    android:id="@+id/card_water_level"
+                    layout="@layout/item_sensor_card"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/sensor_card_margin"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/card_temp"
+                    layout="@layout/item_sensor_card"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/sensor_card_margin"
+                    android:layout_weight="1" />
+
+            </LinearLayout>
+
+            <!-- ─────────────── SECTION TITLE 2: Dinh dưỡng ─────────────── -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/screen_margin_h"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="4dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.005"
+                android:text="Dinh dưỡng đất"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/screen_margin_h"
+                android:layout_marginBottom="10dp"
+                android:text="Chỉ số NPK và độ mặn"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <!-- Hàng 3: N + P -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/sensor_row_padding_h"
+                android:paddingEnd="@dimen/sensor_row_padding_h">
+
+                <include
+                    android:id="@+id/card_n"
+                    layout="@layout/item_sensor_card"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/sensor_card_margin"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/card_p"
+                    layout="@layout/item_sensor_card"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/sensor_card_margin"
+                    android:layout_weight="1" />
+
+            </LinearLayout>
+
+            <!-- Hàng 4: K + EC -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/sensor_row_padding_h"
+                android:paddingEnd="@dimen/sensor_row_padding_h"
+                android:paddingBottom="8dp">
+
+                <include
+                    android:id="@+id/card_k"
+                    layout="@layout/item_sensor_card"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/sensor_card_margin"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/card_ec"
+                    layout="@layout/item_sensor_card"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/sensor_card_margin"
+                    android:layout_weight="1" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- =============================================
+         LOADING STATE
+         ============================================= -->
+    <LinearLayout
+        android:id="@+id/layout_loading"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="gone">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progress_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            app:indicatorColor="@color/agri_primary_green"
+            app:trackColor="#E8F5E9" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Đang kết nối dữ liệu..."
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

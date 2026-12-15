@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/modern_card"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/card_stroke"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="@dimen/sensor_card_padding">
+
+        <!-- ── Icon container: hình tròn màu nhạt ── -->
+        <View
+            android:id="@+id/view_indicator"
+            android:layout_width="@dimen/sensor_icon_box_size"
+            android:layout_height="@dimen/sensor_icon_box_size"
+            android:background="@drawable/bg_sensor_icon_circle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/iv_sensor_icon"
+            android:layout_width="@dimen/sensor_icon_size"
+            android:layout_height="@dimen/sensor_icon_size"
+            android:src="@drawable/ic_humidity"
+            app:layout_constraintBottom_toBottomOf="@id/view_indicator"
+            app:layout_constraintEnd_toEndOf="@id/view_indicator"
+            app:layout_constraintStart_toStartOf="@id/view_indicator"
+            app:layout_constraintTop_toTopOf="@id/view_indicator"
+            tools:tint="@color/agri_secondary_blue" />
+
+        <!-- ── Giá trị chính tự co giãn cỡ chữ nếu số dài / màn hình hẹp ── -->
+        <TextView
+            android:id="@+id/tv_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="sans-serif-black"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.02"
+            android:maxLines="1"
+            android:text="--"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/sensor_value_text_size"
+            android:textStyle="bold"
+            app:autoSizeMaxTextSize="@dimen/sensor_value_text_size"
+            app:autoSizeMinTextSize="18sp"
+            app:autoSizeStepGranularity="2sp"
+            app:autoSizeTextType="uniform"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toStartOf="@id/tv_unit"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/view_indicator"
+            tools:text="28.5" />
+
+        <!-- Đơn vị căn baseline, không bao giờ tràn khỏi card -->
+        <TextView
+            android:id="@+id/tv_unit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="°C"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_value"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tv_value" />
+
+        <!-- ── Nhãn tên thông số ── -->
+        <TextView
+            android:id="@+id/tv_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:letterSpacing="0.01"
+            android:maxLines="1"
+            android:text="Nhiệt độ"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_value" />
+
+        <!-- Đường kẻ mỏng trang trí dưới label -->
+        <View
+            android:id="@+id/view_accent_line"
+            android:layout_width="0dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="10dp"
+            android:alpha="0.18"
+            android:background="@drawable/bg_card_accent_line"
+            android:backgroundTint="@color/agri_primary_green"
+            android:backgroundTintMode="src_in"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_label"
+            app:layout_constraintVertical_bias="1.0" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

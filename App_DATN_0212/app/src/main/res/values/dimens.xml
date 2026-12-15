@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Màn hình nhỏ gọn mặc định (sw < 360dp) -->
+    <dimen name="screen_margin_h">12dp</dimen>
+    <dimen name="auth_card_margin_h">16dp</dimen>
+    <dimen name="auth_card_padding">18dp</dimen>
+    <dimen name="auth_header_height">152dp</dimen>
+    <dimen name="login_logo_size">128dp</dimen>
+    <dimen name="login_logo_margin_top">16dp</dimen>
+    <dimen name="forgot_icon_size">88dp</dimen>
+
+    <dimen name="hero_card_padding">16dp</dimen>
+    <dimen name="sensor_row_padding_h">8dp</dimen>
+    <dimen name="sensor_card_margin">4dp</dimen>
+    <dimen name="sensor_card_padding">12dp</dimen>
+    <dimen name="sensor_icon_box_size">40dp</dimen>
+    <dimen name="sensor_icon_size">20dp</dimen>
+    <dimen name="sensor_value_text_size">28sp</dimen>
+
+    <dimen name="chat_avatar_size">32dp</dimen>
+    <dimen name="chat_bubble_max_width">228dp</dimen>
+    <dimen name="chat_bubble_side_clearance">32dp</dimen>
+
+    <dimen name="bottom_nav_min_height">60dp</dimen>
+</resources>

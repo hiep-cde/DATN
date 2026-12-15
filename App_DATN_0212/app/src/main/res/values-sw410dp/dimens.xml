@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Điện thoại màn hình lớn (sw >= 410dp) -->
+    <dimen name="login_logo_size">184dp</dimen>
+    <dimen name="sensor_value_text_size">36sp</dimen>
+    <dimen name="chat_bubble_max_width">312dp</dimen>
+</resources>

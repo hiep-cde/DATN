@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Màn hình xoay ngang (Landscape) có chiều cao thấp -->
+    <dimen name="auth_header_height">128dp</dimen>
+    <dimen name="login_logo_size">92dp</dimen>
+    <dimen name="login_logo_margin_top">8dp</dimen>
+    <dimen name="forgot_icon_size">72dp</dimen>
+    <dimen name="hero_card_padding">16dp</dimen>
+    <dimen name="chat_bubble_max_width">420dp</dimen>
+    <dimen name="bottom_nav_min_height">56dp</dimen>
+</resources>

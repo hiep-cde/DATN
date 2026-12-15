@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tablet hoặc điện thoại gập mở rộng (sw >= 600dp) -->
+    <dimen name="screen_margin_h">28dp</dimen>
+    <dimen name="auth_card_margin_h">32dp</dimen>
+    <dimen name="auth_card_padding">28dp</dimen>
+    <dimen name="login_logo_size">200dp</dimen>
+    <dimen name="sensor_row_padding_h">20dp</dimen>
+    <dimen name="sensor_card_margin">8dp</dimen>
+    <dimen name="sensor_card_padding">20dp</dimen>
+    <dimen name="sensor_value_text_size">38sp</dimen>
+    <dimen name="chat_bubble_max_width">440dp</dimen>
+    <dimen name="chat_bubble_side_clearance">72dp</dimen>
+</resources>

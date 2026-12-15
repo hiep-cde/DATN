@@ -1,0 +1,49 @@
+services:
+  thingsboard:
+    image: thingsboard/tb-postgres:latest
+    container_name: thingsboard
+    restart: always
+    ports:
+      - "${TB_PORT:-9090}:9090"
+      - "${TB_MQTT_PORT:-1884}:1883"
+      - "${TB_COAP_PORT:-5683}:5683/udp"
+    environment:
+      - TB_QUEUE_TYPE=in-memory
+    volumes:
+      - tb-data:/data
+      - tb-logs:/var/log/thingsboard
+
+  postgres_db:
+    image: pgvector/pgvector:pg16
+    container_name: iot-agri-db
+    environment:
+      POSTGRES_USER: ${DB_USER:-admin}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret123}
+      POSTGRES_DB: ${DB_NAME:-iot_agri}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./ai_backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: always
+
+  backend_api:
+    build: ./ai_backend
+    container_name: iot-agri-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=postgres_db
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME:-iot_agri}
+      - DB_USER=${DB_USER:-admin}
+      - DB_PASSWORD=${DB_PASSWORD:-secret123}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-your_openai_api_key_here}
+    depends_on:
+      - postgres_db
+    restart: always
+
+volumes:
+  tb-data:
+  tb-logs:
+  pgdata:
