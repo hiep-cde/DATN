@@ -1,0 +1,20 @@
+# Build artifacts
+Bootloader/Debug/
+DoAn/Release/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.bin
+*.hex
+*.list
+!DoAn/Debug/objects.list
+*.map
+tests/*.exe
+
+# IDE / OS temporary files
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
